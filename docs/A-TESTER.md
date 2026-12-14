@@ -9,13 +9,6 @@ fichier (le journal garde l'historique). Un nouveau chantier livre y ajoute sa r
   la cle s'affiche sous le QR code en groupes de 4 ; la copier d'un appui (sans espaces), la saisir dans Google
   Authenticator (« Saisir une cle de configuration », basee sur l'heure), le code a 6 chiffres est accepte.
 
-## Referentiel des cours
-
-- Ref facultative et unique (14/12, migration `referentiel-ref-unique.sql`) : creer une unite, un module et un cours
-  SANS Ref (« Valider » actif des le Nom (FR)) ; donner a un cours la Ref d'une unite ou d'un module (casse
-  differente comprise) = refus « La reference ... est deja utilisee par ... », la modale reste ouverte ; modifier un
-  element sans changer sa Ref = accepte ; vider une Ref = accepte.
-
 ## EDT, classes, titulaires
 
 - **Fiche classe · Planning EDT avec des seances DEJA VALIDEES** : ajouter, modifier, supprimer un creneau (et

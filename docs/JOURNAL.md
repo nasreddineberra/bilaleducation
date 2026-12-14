@@ -10472,3 +10472,14 @@ comptable). « go » sans reponse aux deux questions suivantes = preconisations 
   le bouton « Generer le QR code » et afficher SEULEMENT la cle sous le QR code, sur tous les appareils, sans lien.
 - `auth/enroll-totp/page.tsx` : cle en groupes de 4 (blocs sans espace reel : la selection copie la cle d'un seul
   tenant), `select-all`. Recette dans `docs/A-TESTER.md` (section Connexion). Commit `a128988`.
+
+## 14/12 · Referentiel des cours : Ref facultative, unique dans l'ecole
+
+- Decision utilisateur : la Ref n'est plus obligatoire dans les modales unite / module / cours ; saisie, elle est
+  unique sur l'ENSEMBLE du referentiel de l'etablissement (choix (a), plutot que par niveau).
+- Constat : aucune unicite n'existait (ni base ni ecran) ; deux doublons dans l'ecole reelle (`COMP` unite + cours,
+  `ELD` deux cours), corriges par l'utilisateur a l'ecran AVANT la migration, verifies en base.
+- Migration `referentiel-ref-unique.sql` (jouee par l'utilisateur) : declencheur `fn_referentiel_ref_unique` sur les
+  3 tables (modules et cours n'ont pas d'`etablissement_id` : pas d'index possible), casse et espaces de bord
+  ignores, Ref vide = NULL, verrou consultatif par ecole, SECURITY DEFINER, message pret pour l'ecran (23505).
+  Controle 45 (15 essais, rouge sans migration, vert avec ; 10, 25, 44 verts). Commit `d037012`, teste a l'ecran.
