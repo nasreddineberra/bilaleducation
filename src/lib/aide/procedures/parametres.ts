@@ -312,6 +312,7 @@ export const referentielCours: Procedure = {
       ],
       aSavoir: [
         'L’ordre du référentiel est celui des bulletins.',
+        'La « Réf » est facultative. Si vous la renseignez, elle doit être unique dans tout le référentiel : une unité, un module et un cours ne peuvent pas partager la même Réf.',
       ],
     },
     {

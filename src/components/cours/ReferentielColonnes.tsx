@@ -344,7 +344,9 @@ type Saisie = {
  * (Échap reste accepté sur les CONFIRMATIONS, qui n'ont rien à perdre.)
  *
  * Les trois natures partagent Réf / Nom (FR) / Nom (AR) ; seule l'unité ajoute
- * sa couleur. Le sous-titre rappelle À QUOI on rattache : dans une maquette à
+ * sa couleur. La Réf est FACULTATIVE (vide = NULL) ; saisie, elle est unique sur
+ * tout le référentiel de l'école : la base en juge (`fn_referentiel_ref_unique`)
+ * et son message, déjà rédigé pour l'utilisateur, s'affiche tel quel. Le sous-titre rappelle À QUOI on rattache : dans une maquette à
  * trois colonnes, la destination d'un ajout doit être écrite, pas déduite de la
  * colonne d'où l'on a cliqué.
  */
@@ -395,7 +397,7 @@ function ModaleSaisie({
           <div className="flex items-end gap-3">
             <div className="w-24 flex-shrink-0">
               <FloatInput
-                label="Réf" value={ref} required
+                label="Réf" value={ref}
                 onChange={e => setRef(e.target.value.toUpperCase())}
               />
             </div>
@@ -407,7 +409,7 @@ function ModaleSaisie({
                 type="button"
                 variant={edition ? 'edit' : 'submit'}
                 onClick={valider}
-                disabled={envoi || !ref.trim() || !nomFr.trim()}
+                disabled={envoi || !nomFr.trim()}
               >
                 {envoi ? 'Enregistrement…' : 'Valider'}
               </FloatButton>
